@@ -1,0 +1,17 @@
+[
+  {
+    "modid": "dynamiccrosshair",
+    "name": "Dynamic Crosshair",
+    "description": "The crosshair changes shape and colour depending on the block, entity, or item you are targeting. Backport for Minecraft 1.7.10.",
+    "version": "${version}",
+    "mcversion": "1.7.10",
+    "url": "https://github.com/Crendgrim/DynamicCrosshair",
+    "updateUrl": "",
+    "authorList": ["Crendgrim", "akai-hana"],
+    "credits": "Backport by akai-hana",
+    "logoFile": "assets/dynamiccrosshair/icon.png",
+    "screenshots": [],
+    "parent": "",
+    "useDependencyInformation": true
+  }
+]

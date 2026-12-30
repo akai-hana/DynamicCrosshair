@@ -227,7 +227,7 @@ public class VanillaLogic {
         ItemStack stack = ctx.stack;
         if (block == null) return InteractionType.EMPTY;
 
-        InteractionType compat = Compatibility.computeBlockInteraction(ctx);
+        InteractionType compat = Compatibility.computeFromBlock(ctx);
         if (compat != null && compat != InteractionType.EMPTY) return compat;
 
         if (block instanceof BlockCake) {
@@ -282,7 +282,7 @@ public class VanillaLogic {
         ItemStack stack = ctx.stack;
         EntityPlayer player = ctx.player;
 
-        InteractionType compat = Compatibility.computeEntityInteraction(ctx);
+        InteractionType compat = Compatibility.computeFromEntity(ctx);
         if (compat != null && compat != InteractionType.EMPTY) return compat;
 
         if (entity instanceof EntityItemFrame) {
@@ -633,7 +633,7 @@ public class VanillaLogic {
         if (item instanceof ItemFood) {
             if (isFoodItem(ctx)) return InteractionType.CONSUME_ITEM;
         }
-        InteractionType compat = Compatibility.computeItemInteraction(ctx);
+        InteractionType compat = Compatibility.computeFromItem(ctx);
         if (compat != null && compat != InteractionType.EMPTY) return compat;
         if (isAlwaysUsableItem(stack)) return InteractionType.USE_ITEM;
         if (isInList(stack, DynamicCrosshairMod.config.getAdditionalUsableItems())

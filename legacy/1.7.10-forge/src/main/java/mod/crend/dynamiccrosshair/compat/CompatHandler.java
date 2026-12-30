@@ -9,19 +9,21 @@ import mod.crend.dynamiccrosshair.impl.CrosshairContext;
  * vanilla logic continue.
  */
 public interface CompatHandler {
+    String getNamespace();
+
     default boolean isAlwaysInteractableBlock(CrosshairContext context) {
         return false;
     }
 
-    default InteractionType computeBlockInteraction(CrosshairContext context) {
+    default InteractionType computeFromBlock(CrosshairContext context) {
         return InteractionType.EMPTY;
     }
 
-    default InteractionType computeEntityInteraction(CrosshairContext context) {
+    default InteractionType computeFromEntity(CrosshairContext context) {
         return InteractionType.EMPTY;
     }
 
-    default InteractionType computeItemInteraction(CrosshairContext context) {
+    default InteractionType computeFromItem(CrosshairContext context) {
         return InteractionType.EMPTY;
     }
 }

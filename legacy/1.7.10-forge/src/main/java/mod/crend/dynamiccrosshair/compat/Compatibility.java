@@ -29,25 +29,25 @@ public final class Compatibility {
         return false;
     }
 
-    public static InteractionType computeBlockInteraction(CrosshairContext context) {
+    public static InteractionType computeFromBlock(CrosshairContext context) {
         for (CompatHandler handler : HANDLERS) {
-            InteractionType result = handler.computeBlockInteraction(context);
+            InteractionType result = handler.computeFromBlock(context);
             if (result != null && result != InteractionType.EMPTY) return result;
         }
         return InteractionType.EMPTY;
     }
 
-    public static InteractionType computeEntityInteraction(CrosshairContext context) {
+    public static InteractionType computeFromEntity(CrosshairContext context) {
         for (CompatHandler handler : HANDLERS) {
-            InteractionType result = handler.computeEntityInteraction(context);
+            InteractionType result = handler.computeFromEntity(context);
             if (result != null && result != InteractionType.EMPTY) return result;
         }
         return InteractionType.EMPTY;
     }
 
-    public static InteractionType computeItemInteraction(CrosshairContext context) {
+    public static InteractionType computeFromItem(CrosshairContext context) {
         for (CompatHandler handler : HANDLERS) {
-            InteractionType result = handler.computeItemInteraction(context);
+            InteractionType result = handler.computeFromItem(context);
             if (result != null && result != InteractionType.EMPTY) return result;
         }
         return InteractionType.EMPTY;

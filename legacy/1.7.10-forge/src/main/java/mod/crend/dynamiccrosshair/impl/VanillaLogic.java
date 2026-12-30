@@ -1,6 +1,7 @@
 package mod.crend.dynamiccrosshair.impl;
 
 import mod.crend.dynamiccrosshair.DynamicCrosshairMod;
+import mod.crend.dynamiccrosshair.compat.Compatibility;
 import mod.crend.dynamiccrosshair.component.Crosshair;
 import mod.crend.dynamiccrosshair.component.InteractionType;
 import mod.crend.dynamiccrosshair.config.BlockCrosshairPolicy;
@@ -88,6 +89,7 @@ import net.minecraft.item.ItemFlintAndSteel;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemGlassBottle;
 import net.minecraft.item.ItemHangingEntity;
+import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemLilyPad;
 import net.minecraft.item.ItemMap;
 import net.minecraft.item.ItemMinecart;
@@ -206,6 +208,7 @@ public class VanillaLogic {
         }
         if (block instanceof BlockTrapDoor) return true;
         if (block instanceof BlockRedstoneOre) return true;
+        if (Compatibility.isAlwaysInteractableBlock(ctx)) return true;
         return isAdditionalInteractableBlock(block);
     }
 
@@ -223,6 +226,9 @@ public class VanillaLogic {
         int meta = ctx.metadata;
         ItemStack stack = ctx.stack;
         if (block == null) return InteractionType.EMPTY;
+
+        InteractionType compat = Compatibility.computeBlockInteraction(ctx);
+        if (compat != null && compat != InteractionType.EMPTY) return compat;
 
         if (block instanceof BlockCake) {
             if (meta < 6 && ctx.player.canEat(false)) return InteractionType.USE_BLOCK;
@@ -275,6 +281,9 @@ public class VanillaLogic {
         Entity entity = ctx.entity;
         ItemStack stack = ctx.stack;
         EntityPlayer player = ctx.player;
+
+        InteractionType compat = Compatibility.computeEntityInteraction(ctx);
+        if (compat != null && compat != InteractionType.EMPTY) return compat;
 
         if (entity instanceof EntityItemFrame) {
             EntityItemFrame frame = (EntityItemFrame) entity;
@@ -539,6 +548,7 @@ public class VanillaLogic {
 
         // Weapon / tool classes have very specific crosshair rules.
         if (item instanceof ItemSword || item instanceof ItemAxe) return InteractionType.MELEE_WEAPON;
+        if (item instanceof ItemHoe) return InteractionType.TOOL;
         if (item instanceof ItemShears) {
             if (ctx.withBlock && isShearableBlock(ctx.block)) return InteractionType.USABLE_TOOL;
             return InteractionType.TOOL;
@@ -623,6 +633,8 @@ public class VanillaLogic {
         if (item instanceof ItemFood) {
             if (isFoodItem(ctx)) return InteractionType.CONSUME_ITEM;
         }
+        InteractionType compat = Compatibility.computeItemInteraction(ctx);
+        if (compat != null && compat != InteractionType.EMPTY) return compat;
         if (isAlwaysUsableItem(stack)) return InteractionType.USE_ITEM;
         if (isInList(stack, DynamicCrosshairMod.config.getAdditionalUsableItems())
                 && ctx.withBlock) {
